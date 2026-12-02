@@ -1,0 +1,19 @@
+# Konfigurasi Menu Boot Live ISO - RescueOS (Clawix Edition)
+set timeout=5
+set default=0
+
+menuentry "Try or install ClawixOS" {
+    set gfxpayload=keep
+    linux   /casper/vmlinuz file=/cdrom/preseed/ubuntu.seed boot=casper quiet splash ---
+    initrd  /casper/initrd
+}
+
+menuentry "RescueOS Safe Graphics / Recovery Mode (No Splash)" {
+    set gfxpayload=text
+    linux   /casper/vmlinuz file=/cdrom/preseed/ubuntu.seed boot=casper nomodeset nosplash ---
+    initrd  /casper/initrd
+}
+
+menuentry "Memory Test (Memtest86+)" {
+    linux16 /install/mt86plus
+}
