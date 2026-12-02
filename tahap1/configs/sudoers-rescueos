@@ -1,0 +1,3 @@
+# Konfigurasi Hak Akses Operator Live Session - RescueOS (Clawix Edition)
+# Mengizinkan user 'rescue' menjalankan utilitas diagnostik dan pemulihan sistem
+rescue ALL=(ALL) NOPASSWD: /usr/local/bin/rescue-diag, /usr/local/bin/rescue-grub-repair, /usr/local/bin/rescue-clone, /usr/local/bin/rescue-netfix
