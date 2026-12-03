@@ -46,7 +46,7 @@ Dokumentasi lengkap proses *remastering* **RescueOS (Clawix Edition)** pada **Ta
 | 22 | `strace` | Monitoring Sistem | Pelacakan *system call* untuk *debugging* proses yang mengalami *crash* |
 
 ## Struktur Folder `tahap1/`
-- `branding/` — Aset visual kustom (logo & *wallpaper* Clawix)
+- `assets/(branding)` — Aset visual kustom (logo & *wallpaper* Clawix)
 - `configs/` — Konfigurasi `xfce4-terminal` (`terminalrc`)
 - `docs/` — Dokumentasi *screenshot* hasil pengujian *Live Boot* di VirtualBox
 - `scripts/` — Skrip HUD telemetri terminal (`rescueos-banner`) dan peluncur interaktif (`rescue-tools`)
