@@ -1,0 +1,2 @@
+source "$BR2_EXTERNAL_RESCUEOS_TAHAP2_PATH/package/topmem-mod/Config.in"
+source "$BR2_EXTERNAL_RESCUEOS_TAHAP2_PATH/package/topmem-test/Config.in"
