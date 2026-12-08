@@ -1,0 +1,10 @@
+CONFIG_PROC_FS=y
+CONFIG_MODULES=y
+CONFIG_MODULE_UNLOAD=y
+CONFIG_LOCALVERSION="-rescueos-arm64"
+# CONFIG_SOUND is not set
+# CONFIG_SND is not set
+# CONFIG_WLAN is not set
+# CONFIG_BT is not set
+# CONFIG_DRM is not set
+# CONFIG_INPUT_JOYSTICK is not set
