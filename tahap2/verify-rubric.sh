@@ -12,7 +12,7 @@ FILES=(
     "external.mk"
     "Config.in"
     "configs/rescueos_aarch64_defconfig"
-    "configs/linux-rescue.fragment"
+    "configs/linux-minimal.fragment"
     "users_table.txt"
     "overlay/etc/hostname"
     "overlay/etc/issue"
