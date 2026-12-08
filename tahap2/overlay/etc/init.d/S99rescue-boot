@@ -1,0 +1,23 @@
+#!/bin/sh
+TOKEN="Kelompok1-IK25A-001"
+
+case "$1" in
+  start)
+    echo "[INIT-RESCUE] Memulai layanan otomatis RescueOS ($TOKEN)..."
+    MOD_PATH=$(find /lib/modules -name "topmem_proc.ko" 2>/dev/null | head -n 1)
+    if [ -n "$MOD_PATH" ]; then
+        insmod "$MOD_PATH" top_n=5 && echo "[INIT-RESCUE] Modul kernel topmem_proc.ko berhasil dimuat."
+    else
+        echo "[INIT-RESCUE] Peringatan: topmem_proc.ko tidak ditemukan."
+    fi
+    ;;
+  stop)
+    echo "[INIT-RESCUE] Melepas modul kernel topmem_proc..."
+    rmmod topmem_proc 2>/dev/null || true
+    ;;
+  *)
+    echo "Penggunaan: $0 {start|stop}"
+    exit 1
+    ;;
+esac
+exit 0
