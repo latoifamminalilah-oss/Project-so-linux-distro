@@ -1,0 +1,7 @@
+config BR2_PACKAGE_TOPMEM_MOD
+	bool "topmem-mod (Modul Kernel /proc/topmem_rescue)"
+	depends on BR2_LINUX_KERNEL
+	help
+	  Modul kernel Linux yang membuat /proc/topmem_rescue untuk
+	  menampilkan N proses dengan pemakaian memori (RSS) terbesar
+	  beserta token Kelompok1-IK25A-001.
