@@ -1,0 +1,5 @@
+config BR2_PACKAGE_TOPMEM_TEST
+	bool "topmem-test (Utilitas Uji & Verifikasi /proc/topmem_rescue)"
+	help
+	  Program user-space C untuk membaca dan memverifikasi keluaran
+	  modul kernel /proc/topmem_rescue beserta token Kelompok1-IK25A-001.
