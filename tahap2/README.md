@@ -1,6 +1,6 @@
 # RescueOS Minimal ARM64 (Tahap 2 — Buildroot & Custom Kernel Module)
 
-- **Identitas Kelompok:** Kelompok 4 (11 Anggota)
+- **Identitas Kelompok:** Kelompok 1 (11 Anggota)
 - **Token Wajib Kelompok:** `Kelompok1-IK25A-001`
 - **Arsitektur Target:** ARM64 (`aarch64` / Cortex-A53 pada QEMU `virt`)
 - **Mekanisme Konfigurasi:** Buildroot `BR2_EXTERNAL` (`RESCUEOS_TAHAP2`)
