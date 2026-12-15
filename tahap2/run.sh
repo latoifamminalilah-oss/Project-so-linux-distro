@@ -24,7 +24,7 @@ echo -e "${CYAN}║${NC} ${CYAN}| |_) |  _| \___ \| |   | | | |  _|  _____| | | 
 echo -e "${CYAN}║${NC} ${CYAN}|  _ <| |___ ___) | |___| |_| | |___ _____| |_| |___) |${NC}  ${WHITE}VirtIO Blk/Net${NC}  ${CYAN}║${NC}"
 echo -e "${CYAN}║${NC} ${GREEN}|_| \_\_____|____/ \____|\___/|_____|      \___/|____/ ${NC}  ${GREEN}HYPERVISOR: KVM${NC} ${CYAN}║${NC}"
 echo -e "${CYAN}╠══════════════════════════════════════════════════════════════════════════╣${NC}"
-echo -e "${CYAN}║${NC}  ${WHITE}TOKEN KELOMPOK :${NC} ${BLINK_BADGE} ★ ${TOKEN} ★ ${NC}   ${MAGENTA}[KELOMPOK 4 - TAHAP 2]${NC} ${CYAN}║${NC}"
+echo -e "${CYAN}║${NC}  ${WHITE}TOKEN KELOMPOK :${NC} ${BLINK_BADGE} ★ ${TOKEN} ★ ${NC}   ${MAGENTA}[KELOMPOK 1 - TAHAP 2]${NC} ${CYAN}║${NC}"
 echo -e "${CYAN}╠──────────────────────────────────────────────────────────────────────────╣${NC}"
 
 # Pre-Flight Check Artifak Buildroot
@@ -35,8 +35,8 @@ if [[ ! -f "$KERNEL_IMG" || ! -f "$ROOTFS_IMG" ]]; then
     exit 1
 fi
 
-K_SIZE=$(du -h "$KERNEL_IMG" | cut -f1)
-R_SIZE=$(du -h "$ROOTFS_IMG" | cut -f1)
+K_SIZE=$(du -Lh "$KERNEL_IMG" | cut -f1)
+R_SIZE=$(du -Lh "$ROOTFS_IMG" | cut -f1)
 
 printf "${CYAN}║${NC}  ${GREEN}[ OK ]${NC} ${WHITE}Kernel Image :${NC} %-32s ${YELLOW}(Ukuran: %-6s)${NC} ${CYAN}║${NC}\n" "Image (aarch64)" "$K_SIZE"
 printf "${CYAN}║${NC}  ${GREEN}[ OK ]${NC} ${WHITE}RootFS Disk  :${NC} %-32s ${YELLOW}(Ukuran: %-6s)${NC} ${CYAN}║${NC}\n" "rootfs.ext4" "$R_SIZE"

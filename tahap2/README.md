@@ -22,3 +22,14 @@ Perintah pengujian di dalam QEMU:
 - `cat /proc/topmem_rescue` atau `cekmem` (menampilkan tabel & grafik RAM dari kernel)
 - `topmem-test` atau `ujikernel` (memverifikasi validitas output & token kelompok)
 - `lsmod`, `rmmod topmem_proc`, `insmod /lib/modules/*/extra/topmem_proc.ko top_n=3` (uji dinamis modul)
+
+## Tampilan Sistem & Hasil Pengujian
+
+### 1. Booting & Banner Cyber-HUD RescueOS
+![Banner RescueOS ARM64](docs/images/ss4-banner.jpeg)
+
+### 2. Verifikasi Modul Kernel (`topmem_proc` & `/proc/topmem_rescue`)
+![Output /proc/topmem_rescue](docs/images/ss6-topmem.jpeg)
+
+### 3. Utilitas Diagnostik & Program Uji Userspace (`topmem-test`)
+![Diagnostik dan topmem-test](docs/images/ss7-tools.jpeg)
