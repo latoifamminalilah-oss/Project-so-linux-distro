@@ -1,58 +1,312 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="RescueOS Clawix Edition">
-  <defs><style><![CDATA[
-    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    @keyframes ledPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-    @keyframes vernierSlide { 0% { transform: translateX(0px); } 50% { transform: translateX(920px); } 100% { transform: translateX(0px); } }
-    .led { animation: ledPulse 2.4s ease-in-out infinite; }
-    .vernier { animation: vernierSlide 9s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
-  ]]></style></defs>
+  <defs>
+    <clipPath id="rightPanelClip"><rect x="781" y="49" width="418" height="196" /></clipPath>
+    <clipPath id="bottomTrackClip"><rect x="76" y="264" width="1040" height="20" /></clipPath>
+    <linearGradient id="sweepFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6edf3" stop-opacity="0" />
+      <stop offset="85%" stop-color="#e6edf3" stop-opacity="0.035" />
+      <stop offset="98%" stop-color="#ff5722" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#ff5722" stop-opacity="0" />
+    </linearGradient>
+    <style><![CDATA[
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @keyframes ledPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      @keyframes gridDrift { 0% { transform: translate(0px, 0px); } 100% { transform: translate(-24px, -24px); } }
+      @keyframes vernierSlide { 0% { transform: translateX(0px); } 50% { transform: translateX(920px); } 100% { transform: translateX(0px); } }
+      @keyframes scanLine { 0% { transform: translateX(-140px); } 100% { transform: translateX(460px); } }
+      .led { animation: ledPulse 2.4s ease-in-out infinite; }
+      .grid-drift { animation: gridDrift 8s linear infinite; }
+      .vernier { animation: vernierSlide 9s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+      .scan { animation: scanLine 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    ]]></style>
+  </defs>
   <rect x="0.5" y="0.5" width="1199" height="299" rx="10" fill="#0d1117" stroke="#262c36" stroke-width="1" />
-  <g fill="#e6edf3" opacity="0.06">
-    <circle cx="812" cy="72" r="1"/><circle cx="844" cy="72" r="1"/><circle cx="876" cy="72" r="1"/><circle cx="908" cy="72" r="1"/><circle cx="940" cy="72" r="1"/><circle cx="972" cy="72" r="1"/><circle cx="1004" cy="72" r="1"/><circle cx="1036" cy="72" r="1"/><circle cx="1068" cy="72" r="1"/><circle cx="1100" cy="72" r="1"/><circle cx="1132" cy="72" r="1"/><circle cx="1164" cy="72" r="1"/>
-    <circle cx="812" cy="104" r="1"/><circle cx="844" cy="104" r="1"/><circle cx="876" cy="104" r="1"/><circle cx="908" cy="104" r="1"/><circle cx="940" cy="104" r="1"/><circle cx="972" cy="104" r="1"/><circle cx="1004" cy="104" r="1"/><circle cx="1036" cy="104" r="1"/><circle cx="1068" cy="104" r="1"/><circle cx="1100" cy="104" r="1"/><circle cx="1132" cy="104" r="1"/><circle cx="1164" cy="104" r="1"/>
-    <circle cx="812" cy="136" r="1"/><circle cx="844" cy="136" r="1"/><circle cx="876" cy="136" r="1"/><circle cx="908" cy="136" r="1"/><circle cx="940" cy="136" r="1"/><circle cx="972" cy="136" r="1"/><circle cx="1004" cy="136" r="1"/><circle cx="1036" cy="136" r="1"/><circle cx="1068" cy="136" r="1"/><circle cx="1100" cy="136" r="1"/><circle cx="1132" cy="136" r="1"/><circle cx="1164" cy="136" r="1"/>
-    <circle cx="812" cy="168" r="1"/><circle cx="844" cy="168" r="1"/><circle cx="876" cy="168" r="1"/><circle cx="908" cy="168" r="1"/><circle cx="940" cy="168" r="1"/><circle cx="972" cy="168" r="1"/><circle cx="1004" cy="168" r="1"/><circle cx="1036" cy="168" r="1"/><circle cx="1068" cy="168" r="1"/><circle cx="1100" cy="168" r="1"/><circle cx="1132" cy="168" r="1"/><circle cx="1164" cy="168" r="1"/>
-    <circle cx="812" cy="200" r="1"/><circle cx="844" cy="200" r="1"/><circle cx="876" cy="200" r="1"/><circle cx="908" cy="200" r="1"/><circle cx="940" cy="200" r="1"/><circle cx="972" cy="200" r="1"/><circle cx="1004" cy="200" r="1"/><circle cx="1036" cy="200" r="1"/><circle cx="1068" cy="200" r="1"/><circle cx="1100" cy="200" r="1"/><circle cx="1132" cy="200" r="1"/><circle cx="1164" cy="200" r="1"/>
+  <g clip-path="url(#rightPanelClip)">
+    <g fill="#e6edf3" opacity="0.11" class="grid-drift">
+      <circle cx="780" cy="-20" r="1.15"/>
+      <circle cx="804" cy="-20" r="1.15"/>
+      <circle cx="828" cy="-20" r="1.15"/>
+      <circle cx="852" cy="-20" r="1.15"/>
+      <circle cx="876" cy="-20" r="1.15"/>
+      <circle cx="900" cy="-20" r="1.15"/>
+      <circle cx="924" cy="-20" r="1.15"/>
+      <circle cx="948" cy="-20" r="1.15"/>
+      <circle cx="972" cy="-20" r="1.15"/>
+      <circle cx="996" cy="-20" r="1.15"/>
+      <circle cx="1020" cy="-20" r="1.15"/>
+      <circle cx="1044" cy="-20" r="1.15"/>
+      <circle cx="1068" cy="-20" r="1.15"/>
+      <circle cx="1092" cy="-20" r="1.15"/>
+      <circle cx="1116" cy="-20" r="1.15"/>
+      <circle cx="1140" cy="-20" r="1.15"/>
+      <circle cx="1164" cy="-20" r="1.15"/>
+      <circle cx="1188" cy="-20" r="1.15"/>
+      <circle cx="1212" cy="-20" r="1.15"/>
+      <circle cx="1236" cy="-20" r="1.15"/>
+      <circle cx="780" cy="4" r="1.15"/>
+      <circle cx="804" cy="4" r="1.15"/>
+      <circle cx="828" cy="4" r="1.15"/>
+      <circle cx="852" cy="4" r="1.15"/>
+      <circle cx="876" cy="4" r="1.15"/>
+      <circle cx="900" cy="4" r="1.15"/>
+      <circle cx="924" cy="4" r="1.15"/>
+      <circle cx="948" cy="4" r="1.15"/>
+      <circle cx="972" cy="4" r="1.15"/>
+      <circle cx="996" cy="4" r="1.15"/>
+      <circle cx="1020" cy="4" r="1.15"/>
+      <circle cx="1044" cy="4" r="1.15"/>
+      <circle cx="1068" cy="4" r="1.15"/>
+      <circle cx="1092" cy="4" r="1.15"/>
+      <circle cx="1116" cy="4" r="1.15"/>
+      <circle cx="1140" cy="4" r="1.15"/>
+      <circle cx="1164" cy="4" r="1.15"/>
+      <circle cx="1188" cy="4" r="1.15"/>
+      <circle cx="1212" cy="4" r="1.15"/>
+      <circle cx="1236" cy="4" r="1.15"/>
+      <circle cx="780" cy="28" r="1.15"/>
+      <circle cx="804" cy="28" r="1.15"/>
+      <circle cx="828" cy="28" r="1.15"/>
+      <circle cx="852" cy="28" r="1.15"/>
+      <circle cx="876" cy="28" r="1.15"/>
+      <circle cx="900" cy="28" r="1.15"/>
+      <circle cx="924" cy="28" r="1.15"/>
+      <circle cx="948" cy="28" r="1.15"/>
+      <circle cx="972" cy="28" r="1.15"/>
+      <circle cx="996" cy="28" r="1.15"/>
+      <circle cx="1020" cy="28" r="1.15"/>
+      <circle cx="1044" cy="28" r="1.15"/>
+      <circle cx="1068" cy="28" r="1.15"/>
+      <circle cx="1092" cy="28" r="1.15"/>
+      <circle cx="1116" cy="28" r="1.15"/>
+      <circle cx="1140" cy="28" r="1.15"/>
+      <circle cx="1164" cy="28" r="1.15"/>
+      <circle cx="1188" cy="28" r="1.15"/>
+      <circle cx="1212" cy="28" r="1.15"/>
+      <circle cx="1236" cy="28" r="1.15"/>
+      <circle cx="780" cy="52" r="1.15"/>
+      <circle cx="804" cy="52" r="1.15"/>
+      <circle cx="828" cy="52" r="1.15"/>
+      <circle cx="852" cy="52" r="1.15"/>
+      <circle cx="876" cy="52" r="1.15"/>
+      <circle cx="900" cy="52" r="1.15"/>
+      <circle cx="924" cy="52" r="1.15"/>
+      <circle cx="948" cy="52" r="1.15"/>
+      <circle cx="972" cy="52" r="1.15"/>
+      <circle cx="996" cy="52" r="1.15"/>
+      <circle cx="1020" cy="52" r="1.15"/>
+      <circle cx="1044" cy="52" r="1.15"/>
+      <circle cx="1068" cy="52" r="1.15"/>
+      <circle cx="1092" cy="52" r="1.15"/>
+      <circle cx="1116" cy="52" r="1.15"/>
+      <circle cx="1140" cy="52" r="1.15"/>
+      <circle cx="1164" cy="52" r="1.15"/>
+      <circle cx="1188" cy="52" r="1.15"/>
+      <circle cx="1212" cy="52" r="1.15"/>
+      <circle cx="1236" cy="52" r="1.15"/>
+      <circle cx="780" cy="76" r="1.15"/>
+      <circle cx="804" cy="76" r="1.15"/>
+      <circle cx="828" cy="76" r="1.15"/>
+      <circle cx="852" cy="76" r="1.15"/>
+      <circle cx="876" cy="76" r="1.15"/>
+      <circle cx="900" cy="76" r="1.15"/>
+      <circle cx="924" cy="76" r="1.15"/>
+      <circle cx="948" cy="76" r="1.15"/>
+      <circle cx="972" cy="76" r="1.15"/>
+      <circle cx="996" cy="76" r="1.15"/>
+      <circle cx="1020" cy="76" r="1.15"/>
+      <circle cx="1044" cy="76" r="1.15"/>
+      <circle cx="1068" cy="76" r="1.15"/>
+      <circle cx="1092" cy="76" r="1.15"/>
+      <circle cx="1116" cy="76" r="1.15"/>
+      <circle cx="1140" cy="76" r="1.15"/>
+      <circle cx="1164" cy="76" r="1.15"/>
+      <circle cx="1188" cy="76" r="1.15"/>
+      <circle cx="1212" cy="76" r="1.15"/>
+      <circle cx="1236" cy="76" r="1.15"/>
+      <circle cx="780" cy="100" r="1.15"/>
+      <circle cx="804" cy="100" r="1.15"/>
+      <circle cx="828" cy="100" r="1.15"/>
+      <circle cx="852" cy="100" r="1.15"/>
+      <circle cx="876" cy="100" r="1.15"/>
+      <circle cx="900" cy="100" r="1.15"/>
+      <circle cx="924" cy="100" r="1.15"/>
+      <circle cx="948" cy="100" r="1.15"/>
+      <circle cx="972" cy="100" r="1.15"/>
+      <circle cx="996" cy="100" r="1.15"/>
+      <circle cx="1020" cy="100" r="1.15"/>
+      <circle cx="1044" cy="100" r="1.15"/>
+      <circle cx="1068" cy="100" r="1.15"/>
+      <circle cx="1092" cy="100" r="1.15"/>
+      <circle cx="1116" cy="100" r="1.15"/>
+      <circle cx="1140" cy="100" r="1.15"/>
+      <circle cx="1164" cy="100" r="1.15"/>
+      <circle cx="1188" cy="100" r="1.15"/>
+      <circle cx="1212" cy="100" r="1.15"/>
+      <circle cx="1236" cy="100" r="1.15"/>
+      <circle cx="780" cy="124" r="1.15"/>
+      <circle cx="804" cy="124" r="1.15"/>
+      <circle cx="828" cy="124" r="1.15"/>
+      <circle cx="852" cy="124" r="1.15"/>
+      <circle cx="876" cy="124" r="1.15"/>
+      <circle cx="900" cy="124" r="1.15"/>
+      <circle cx="924" cy="124" r="1.15"/>
+      <circle cx="948" cy="124" r="1.15"/>
+      <circle cx="972" cy="124" r="1.15"/>
+      <circle cx="996" cy="124" r="1.15"/>
+      <circle cx="1020" cy="124" r="1.15"/>
+      <circle cx="1044" cy="124" r="1.15"/>
+      <circle cx="1068" cy="124" r="1.15"/>
+      <circle cx="1092" cy="124" r="1.15"/>
+      <circle cx="1116" cy="124" r="1.15"/>
+      <circle cx="1140" cy="124" r="1.15"/>
+      <circle cx="1164" cy="124" r="1.15"/>
+      <circle cx="1188" cy="124" r="1.15"/>
+      <circle cx="1212" cy="124" r="1.15"/>
+      <circle cx="1236" cy="124" r="1.15"/>
+      <circle cx="780" cy="148" r="1.15"/>
+      <circle cx="804" cy="148" r="1.15"/>
+      <circle cx="828" cy="148" r="1.15"/>
+      <circle cx="852" cy="148" r="1.15"/>
+      <circle cx="876" cy="148" r="1.15"/>
+      <circle cx="900" cy="148" r="1.15"/>
+      <circle cx="924" cy="148" r="1.15"/>
+      <circle cx="948" cy="148" r="1.15"/>
+      <circle cx="972" cy="148" r="1.15"/>
+      <circle cx="996" cy="148" r="1.15"/>
+      <circle cx="1020" cy="148" r="1.15"/>
+      <circle cx="1044" cy="148" r="1.15"/>
+      <circle cx="1068" cy="148" r="1.15"/>
+      <circle cx="1092" cy="148" r="1.15"/>
+      <circle cx="1116" cy="148" r="1.15"/>
+      <circle cx="1140" cy="148" r="1.15"/>
+      <circle cx="1164" cy="148" r="1.15"/>
+      <circle cx="1188" cy="148" r="1.15"/>
+      <circle cx="1212" cy="148" r="1.15"/>
+      <circle cx="1236" cy="148" r="1.15"/>
+      <circle cx="780" cy="172" r="1.15"/>
+      <circle cx="804" cy="172" r="1.15"/>
+      <circle cx="828" cy="172" r="1.15"/>
+      <circle cx="852" cy="172" r="1.15"/>
+      <circle cx="876" cy="172" r="1.15"/>
+      <circle cx="900" cy="172" r="1.15"/>
+      <circle cx="924" cy="172" r="1.15"/>
+      <circle cx="948" cy="172" r="1.15"/>
+      <circle cx="972" cy="172" r="1.15"/>
+      <circle cx="996" cy="172" r="1.15"/>
+      <circle cx="1020" cy="172" r="1.15"/>
+      <circle cx="1044" cy="172" r="1.15"/>
+      <circle cx="1068" cy="172" r="1.15"/>
+      <circle cx="1092" cy="172" r="1.15"/>
+      <circle cx="1116" cy="172" r="1.15"/>
+      <circle cx="1140" cy="172" r="1.15"/>
+      <circle cx="1164" cy="172" r="1.15"/>
+      <circle cx="1188" cy="172" r="1.15"/>
+      <circle cx="1212" cy="172" r="1.15"/>
+      <circle cx="1236" cy="172" r="1.15"/>
+      <circle cx="780" cy="196" r="1.15"/>
+      <circle cx="804" cy="196" r="1.15"/>
+      <circle cx="828" cy="196" r="1.15"/>
+      <circle cx="852" cy="196" r="1.15"/>
+      <circle cx="876" cy="196" r="1.15"/>
+      <circle cx="900" cy="196" r="1.15"/>
+      <circle cx="924" cy="196" r="1.15"/>
+      <circle cx="948" cy="196" r="1.15"/>
+      <circle cx="972" cy="196" r="1.15"/>
+      <circle cx="996" cy="196" r="1.15"/>
+      <circle cx="1020" cy="196" r="1.15"/>
+      <circle cx="1044" cy="196" r="1.15"/>
+      <circle cx="1068" cy="196" r="1.15"/>
+      <circle cx="1092" cy="196" r="1.15"/>
+      <circle cx="1116" cy="196" r="1.15"/>
+      <circle cx="1140" cy="196" r="1.15"/>
+      <circle cx="1164" cy="196" r="1.15"/>
+      <circle cx="1188" cy="196" r="1.15"/>
+      <circle cx="1212" cy="196" r="1.15"/>
+      <circle cx="1236" cy="196" r="1.15"/>
+      <circle cx="780" cy="220" r="1.15"/>
+      <circle cx="804" cy="220" r="1.15"/>
+      <circle cx="828" cy="220" r="1.15"/>
+      <circle cx="852" cy="220" r="1.15"/>
+      <circle cx="876" cy="220" r="1.15"/>
+      <circle cx="900" cy="220" r="1.15"/>
+      <circle cx="924" cy="220" r="1.15"/>
+      <circle cx="948" cy="220" r="1.15"/>
+      <circle cx="972" cy="220" r="1.15"/>
+      <circle cx="996" cy="220" r="1.15"/>
+      <circle cx="1020" cy="220" r="1.15"/>
+      <circle cx="1044" cy="220" r="1.15"/>
+      <circle cx="1068" cy="220" r="1.15"/>
+      <circle cx="1092" cy="220" r="1.15"/>
+      <circle cx="1116" cy="220" r="1.15"/>
+      <circle cx="1140" cy="220" r="1.15"/>
+      <circle cx="1164" cy="220" r="1.15"/>
+      <circle cx="1188" cy="220" r="1.15"/>
+      <circle cx="1212" cy="220" r="1.15"/>
+      <circle cx="1236" cy="220" r="1.15"/>
+      <circle cx="780" cy="244" r="1.15"/>
+      <circle cx="804" cy="244" r="1.15"/>
+      <circle cx="828" cy="244" r="1.15"/>
+      <circle cx="852" cy="244" r="1.15"/>
+      <circle cx="876" cy="244" r="1.15"/>
+      <circle cx="900" cy="244" r="1.15"/>
+      <circle cx="924" cy="244" r="1.15"/>
+      <circle cx="948" cy="244" r="1.15"/>
+      <circle cx="972" cy="244" r="1.15"/>
+      <circle cx="996" cy="244" r="1.15"/>
+      <circle cx="1020" cy="244" r="1.15"/>
+      <circle cx="1044" cy="244" r="1.15"/>
+      <circle cx="1068" cy="244" r="1.15"/>
+      <circle cx="1092" cy="244" r="1.15"/>
+      <circle cx="1116" cy="244" r="1.15"/>
+      <circle cx="1140" cy="244" r="1.15"/>
+      <circle cx="1164" cy="244" r="1.15"/>
+      <circle cx="1188" cy="244" r="1.15"/>
+      <circle cx="1212" cy="244" r="1.15"/>
+      <circle cx="1236" cy="244" r="1.15"/>
+    </g>
+    <rect x="780" y="49" width="110" height="196" fill="url(#sweepFade)" class="scan" />
   </g>
   <line x1="0" y1="48" x2="1200" y2="48" stroke="#21262d" stroke-width="1" />
-  <circle cx="40" cy="24" r="4" fill="#ff5722" class="led" />
-  <text x="56" y="28" fill="#c9d1d9" font-size="11.5" font-weight="600" class="mono" letter-spacing="1.2">KELOMPOK 1  /  SISTEM OPERASI 2026</text>
-  <rect x="944" y="13" width="220" height="22" rx="4" fill="#161b22" stroke="#30363d" stroke-width="1" />
-  <text x="1054" y="28" fill="#8b949e" font-size="11" font-weight="500" text-anchor="middle" class="mono" letter-spacing="0.5">S/N  <tspan fill="#f0f3f6">Kelompok1-IK25A-001</tspan></text>
+  <circle cx="40" cy="24" r="4.5" fill="#ff5722" class="led" />
+  <text x="58" y="29" fill="#c9d1d9" font-size="13" font-weight="600" class="mono" letter-spacing="1.1">KELOMPOK 1  /  SISTEM OPERASI 2026</text>
+  <rect x="920" y="12" width="244" height="24" rx="4" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <text x="1042" y="28" fill="#8b949e" font-size="12" font-weight="500" text-anchor="middle" class="mono" letter-spacing="0.4">S/N  <tspan fill="#f0f3f6">Kelompok1-IK25A-001</tspan></text>
   <g transform="translate(36, 0)">
-    <rect x="0" y="88" width="26" height="26" rx="4" fill="#ff5722" />
-    <rect x="11" y="94" width="4" height="14" fill="#0d1117" />
-    <rect x="6" y="99" width="14" height="4" fill="#0d1117" />
-    <text x="38" y="106" fill="#8b949e" font-size="12" font-weight="500" class="mono" letter-spacing="1.8">DIAGNOSTIC &amp; RECOVERY LINUX</text>
-    <text x="-2" y="178" fill="#f0f3f6" font-size="76" font-weight="800" class="sans" letter-spacing="-3">RescueOS</text>
-    <text x="374" y="178" fill="#30363d" font-size="74" font-weight="300" class="sans">/</text>
-    <text x="408" y="156" fill="#ff5722" font-size="22" font-weight="700" class="mono" letter-spacing="1">CLAWIX</text>
-    <text x="408" y="178" fill="#8b949e" font-size="12" font-weight="500" class="mono" letter-spacing="0.8">v22.04.5 LTS</text>
-    <text x="2" y="212" fill="#8b949e" font-size="14.5" class="sans">Dua pendekatan sistem penyelamatan: <tspan fill="#e6edf3">Ubuntu XFCE4</tspan> &amp; minimal <tspan fill="#e6edf3">Buildroot ARM64</tspan>.</text>
+    <rect x="0" y="84" width="28" height="28" rx="4" fill="#ff5722" />
+    <rect x="12" y="90" width="4" height="16" fill="#0d1117" />
+    <rect x="6" y="96" width="16" height="4" fill="#0d1117" />
+    <text x="40" y="103" fill="#8b949e" font-size="13" font-weight="500" class="mono" letter-spacing="1.6">DIAGNOSTIC &amp; RECOVERY LINUX</text>
+    <text x="-2" y="176" fill="#f0f3f6" font-size="78" font-weight="800" class="sans" letter-spacing="-3">RescueOS</text>
+    <text x="382" y="176" fill="#30363d" font-size="74" font-weight="300" class="sans">/</text>
+    <text x="416" y="153" fill="#ff5722" font-size="24" font-weight="700" class="mono" letter-spacing="1">CLAWIX</text>
+    <text x="416" y="176" fill="#8b949e" font-size="13" font-weight="500" class="mono" letter-spacing="0.8">v22.04.5 LTS</text>
+    <text x="2" y="213" fill="#8b949e" font-size="15.5" class="sans">Dua pendekatan recovery Linux: <tspan fill="#e6edf3">Ubuntu XFCE4</tspan> &amp; minimal <tspan fill="#e6edf3">Buildroot ARM64</tspan>.</text>
   </g>
   <line x1="780" y1="48" x2="780" y2="246" stroke="#21262d" stroke-width="1" />
-  <g transform="translate(812, 86)" class="mono">
-    <text x="0" y="0" fill="#6e7681" font-size="10.5" font-weight="600" letter-spacing="1.4">SPECIFICATIONS</text>
+  <g transform="translate(812, 82)" class="mono">
+    <text x="0" y="0" fill="#6e7681" font-size="11.5" font-weight="600" letter-spacing="1.4">SPECIFICATIONS</text>
     <line x1="0" y1="14" x2="352" y2="14" stroke="#21262d" stroke-width="1" />
-    <text x="0" y="34" fill="#8b949e" font-size="11.5">ARCH</text>
-    <text x="352" y="34" fill="#e6edf3" font-size="11.5" font-weight="600" text-anchor="end">amd64  ·  aarch64</text>
-    <line x1="0" y1="46" x2="352" y2="46" stroke="#21262d" stroke-width="1" />
-    <text x="0" y="66" fill="#8b949e" font-size="11.5">KERNEL</text>
-    <text x="352" y="66" fill="#e6edf3" font-size="11.5" font-weight="600" text-anchor="end">6.8 HWE  ·  6.1.44</text>
-    <line x1="0" y1="78" x2="352" y2="78" stroke="#21262d" stroke-width="1" />
-    <text x="0" y="98" fill="#8b949e" font-size="11.5">MODULE</text>
-    <text x="352" y="98" fill="#ff5722" font-size="11.5" font-weight="600" text-anchor="end">/proc/topmem_rescue</text>
-    <line x1="0" y1="110" x2="352" y2="110" stroke="#21262d" stroke-width="1" />
-    <text x="0" y="130" fill="#8b949e" font-size="11.5">AUDIT</text>
-    <text x="352" y="130" fill="#3fb950" font-size="11.5" font-weight="600" text-anchor="end">17 / 17 PASS</text>
+    <text x="0" y="36" fill="#8b949e" font-size="12.5">ARCH</text>
+    <text x="352" y="36" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="end">amd64 · aarch64</text>
+    <line x1="0" y1="49" x2="352" y2="49" stroke="#21262d" stroke-width="1" />
+    <text x="0" y="71" fill="#8b949e" font-size="12.5">KERNEL</text>
+    <text x="352" y="71" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="end">6.8 HWE · 6.1.44</text>
+    <line x1="0" y1="84" x2="352" y2="84" stroke="#21262d" stroke-width="1" />
+    <text x="0" y="106" fill="#8b949e" font-size="12.5">MODULE</text>
+    <text x="352" y="106" fill="#ff5722" font-size="12.5" font-weight="600" text-anchor="end">/proc/topmem_rescue</text>
+    <line x1="0" y1="119" x2="352" y2="119" stroke="#21262d" stroke-width="1" />
+    <text x="0" y="141" fill="#8b949e" font-size="12.5">AUDIT</text>
+    <text x="352" y="141" fill="#3fb950" font-size="13" font-weight="600" text-anchor="end">17 / 17 PASS</text>
   </g>
   <line x1="0" y1="246" x2="1200" y2="246" stroke="#21262d" stroke-width="1" />
-  <text x="36" y="278" fill="#6e7681" font-size="10.5" class="mono" letter-spacing="1">01</text>
+  <text x="36" y="278" fill="#6e7681" font-size="11.5" class="mono" letter-spacing="1">01</text>
   <line x1="76" y1="274" x2="1116" y2="274" stroke="#21262d" stroke-width="1" />
   <g stroke="#30363d" stroke-width="1">
     <line x1="76" y1="268" x2="76" y2="280"/><line x1="206" y1="270" x2="206" y2="278"/><line x1="336" y1="270" x2="336" y2="278"/><line x1="466" y1="270" x2="466" y2="278"/><line x1="596" y1="267" x2="596" y2="281"/><line x1="726" y1="270" x2="726" y2="278"/><line x1="856" y1="270" x2="856" y2="278"/><line x1="986" y1="270" x2="986" y2="278"/><line x1="1116" y1="268" x2="1116" y2="280"/>
   </g>
-  <g class="vernier"><rect x="76" y="272" width="120" height="4" rx="2" fill="#ff5722" /></g>
-  <text x="1164" y="278" fill="#6e7681" font-size="10.5" text-anchor="end" class="mono" letter-spacing="1">02</text>
+  <g clip-path="url(#bottomTrackClip)">
+    <g class="vernier"><rect x="76" y="272" width="120" height="4" rx="2" fill="#ff5722" /></g>
+  </g>
+  <text x="1164" y="278" fill="#6e7681" font-size="11.5" text-anchor="end" class="mono" letter-spacing="1">02</text>
 </svg>
