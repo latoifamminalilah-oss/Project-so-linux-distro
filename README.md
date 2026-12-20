@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="./tahap1/">📁 Tahap 1 (ISO Distro)</a> •
-  <a href="./tahap2/">⚡ Tahap 2 (Buildroot ARM64)</a> •
+  <a href="./tahap1/"> Tahap 1 (ISO Distro)</a> •
+  <a href="./tahap2/"> Tahap 2 (Buildroot ARM64)</a> •
   <a href="[https://drive.google.com/drive/folders/1GBOxqodlAw0F769KSsTuAAmFoC00cOkF?usp=sharing](https://drive.google.com/drive/folders/1GBOxqodlAw0F769KSsTuAAmFoC00cOkF?usp=sharing)">⬇️ Unduh ISO</a> •
-  <a href="./tahap1/LAPORAN-PROGRESS.md">📋 Log Cubic</a> •
-  <a href="./tahap2/README.md">🧩 Dokumentasi Kernel</a>
+  <a href="./tahap1/LAPORAN-PROGRESS.md"> Log Cubic</a> •
+  <a href="./tahap2/README.md"> Dokumentasi Kernel</a>
 </p>
 
 <p align="center">
@@ -48,10 +48,10 @@
   <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/divider-ecg.svg" width="100%" alt="ECG Divider" />
 </p>
 
-### 📸 Galeri Bukti Pengujian (Klik untuk Membuka)
+### Galeri Bukti Pengujian (Klik untuk Membuka)
 
 <details>
-<summary><b>🖥️ Lihat Screenshot Tahap 1 — Desktop XFCE4, Plymouth & Terminal HUD</b></summary>
+<summary><b> Lihat Screenshot Tahap 1 — Desktop XFCE4, Plymouth & Terminal HUD</b></summary>
 <br />
 <table>
   <tr>
@@ -66,7 +66,7 @@
 </details>
 
 <details>
-<summary><b>⚡ Lihat Screenshot Tahap 2 — Buildroot ARM64 & Modul Kernel <code>/proc/topmem_rescue</code></b></summary>
+<summary><b> Lihat Screenshot Tahap 2 — Buildroot ARM64 & Modul Kernel <code>/proc/topmem_rescue</code></b></summary>
 <br />
 <table>
   <tr>
@@ -79,7 +79,7 @@
 
 <br />
 
-### 🚀 Quick Start & Audit Repositori (Tahap 2)
+### Quick Start & Audit Repositori (Tahap 2)
 
 ```bash
 # 1. Validasi seluruh 17 berkas wajib Tahap 2
