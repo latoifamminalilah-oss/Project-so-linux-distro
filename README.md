@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/rescue-hero-banner.svg" width="100%" alt="RescueOS Clawix Edition — Cyber-HUD Banner" />
+  <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/hero.svg" width="100%" alt="RescueOS Clawix Edition — Cyber-HUD Banner" />
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/divider-ecg.svg" width="100%" alt="ECG Divider" />
+  <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/divider.svg" width="100%" alt="ECG Divider" />
 </p>
 
 ### 🛡️ Tentang RescueOS — Clawix Edition
@@ -31,21 +31,21 @@
 | **Tahap 3** | Pengumpulan metrik terukur, diagram alur boot, analisis *trade-off* konsep OS, laporan PDF, & demo akhir | 🚧 **Dalam Proses** | *Segera diunggah* |
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/divider-ecg.svg" width="100%" alt="ECG Divider" />
+  <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/divider.svg" width="100%" alt="ECG Divider" />
 </p>
 
 ### 🧬 Arsitektur & Alur Boot Dual-System
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/architecture-flow.svg" width="100%" alt="Diagram Alur Boot Tahap 1 vs Tahap 2" />
+  <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/flow.svg" width="100%" alt="Diagram Alur Boot Tahap 1 vs Tahap 2" />
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/terminal-hud-demo.svg" width="100%" alt="Simulasi Animasi Terminal RescueOS /proc/topmem_rescue" />
+  <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/console.svg" width="100%" alt="Simulasi Animasi Terminal RescueOS /proc/topmem_rescue" />
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/divider-ecg.svg" width="100%" alt="ECG Divider" />
+  <img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/divider.svg" width="100%" alt="ECG Divider" />
 </p>
 
 ### Galeri Bukti Pengujian (Klik untuk Membuka)
@@ -94,5 +94,5 @@ ujikernel    # alias: topmem-test
 ```
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/footer-hud.svg" width="100%" alt="RescueOS Footer HUD" />
+<img src="https://raw.githubusercontent.com/latoifamminalilah-oss/Project-so-linux-distro/main/.github/assets/footer.svg" width="100%" alt="RescueOS Footer HUD" />
 </p>

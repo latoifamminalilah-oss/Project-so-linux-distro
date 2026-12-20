@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 24" width="1200" height="24" role="img" aria-label="Divider">
+  <defs><style><![CDATA[
+    @keyframes slideTick { 0% { transform: translateX(0px); } 100% { transform: translateX(1136px); } }
+    .tick { animation: slideTick 7s linear infinite; }
+  ]]></style></defs>
+  <line x1="0" y1="12" x2="1200" y2="12" stroke="#21262d" stroke-width="1" />
+  <rect x="0" y="10" width="6" height="4" fill="#30363d" />
+  <rect x="1194" y="10" width="6" height="4" fill="#30363d" />
+  <g class="tick"><rect x="0" y="11" width="64" height="2" fill="#ff5722" /></g>
+</svg>
