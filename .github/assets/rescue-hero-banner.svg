@@ -1,0 +1,177 @@
+<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="RescueOS Clawix Edition Cyber-HUD Banner">
+  <defs>
+    <linearGradient id="hero-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05080F" />
+      <stop offset="55%" stop-color="#081224" />
+      <stop offset="100%" stop-color="#050B16" />
+    </linearGradient>
+    <linearGradient id="hero-title-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F0FF" />
+      <stop offset="55%" stop-color="#E2F8FF" />
+      <stop offset="100%" stop-color="#00FF88" />
+    </linearGradient>
+    <linearGradient id="hero-sweep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="hero-ecg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.15" />
+      <stop offset="35%" stop-color="#00F0FF" stop-opacity="1" />
+      <stop offset="65%" stop-color="#00FF88" stop-opacity="1" />
+      <stop offset="100%" stop-color="#00FF88" stop-opacity="0.15" />
+    </linearGradient>
+    <linearGradient id="hero-scan-bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.13" />
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="hero-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#00F0FF" stroke-opacity="0.065" stroke-width="1" />
+    </pattern>
+    <filter id="hero-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="hero-clip">
+      <rect x="0" y="0" width="1200" height="360" rx="18" />
+    </clipPath>
+    <style><![CDATA[
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace; }
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
+      @keyframes pulseSoft { 0%, 100% { opacity: 0.88; } 50% { opacity: 1; } }
+      @keyframes ecgRun { 0% { stroke-dashoffset: 1320; } 100% { stroke-dashoffset: 0; } }
+      @keyframes gridDrift { 0% { transform: translate(0, 0); } 100% { transform: translate(-36px, -36px); } }
+      @keyframes blip { 0%, 100% { opacity: 0.15; } 30% { opacity: 1; } 55% { opacity: 0.2; } }
+      .cursor { animation: blink 1s steps(1) infinite; }
+      .led { animation: blink 1.4s ease-in-out infinite; }
+      .title-pulse { animation: pulseSoft 3.5s ease-in-out infinite; }
+      .ecg-line { stroke-dasharray: 420 900; animation: ecgRun 3.2s linear infinite; }
+      .grid-move { animation: gridDrift 10s linear infinite; }
+      .blip1 { animation: blip 3.6s ease-in-out infinite; }
+      .blip2 { animation: blip 3.6s ease-in-out 1.4s infinite; }
+      .blip3 { animation: blip 3.6s ease-in-out 2.5s infinite; }
+    ]]></style>
+  </defs>
+
+  <g clip-path="url(#hero-clip)">
+    <!-- Background + moving tactical grid -->
+    <rect width="1200" height="360" fill="url(#hero-bg)" />
+    <g class="grid-move">
+      <rect x="0" y="0" width="1280" height="440" fill="url(#hero-grid)" />
+    </g>
+
+    <!-- Soft ambient cyan & emerald glows -->
+    <circle cx="195" cy="175" r="165" fill="#00F0FF" opacity="0.06" />
+    <circle cx="960" cy="100" r="220" fill="#00FF88" opacity="0.045" />
+
+    <!-- Horizontal sweeping diagnostic scanline -->
+    <rect x="0" y="-40" width="1200" height="44" fill="url(#hero-scan-bar)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="0 420" dur="5.5s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- Outer HUD frame & corner brackets -->
+    <rect x="14" y="14" width="1172" height="332" rx="14" fill="none" stroke="#00F0FF" stroke-opacity="0.24" stroke-width="1.2" />
+    <path d="M14 52 L14 28 Q14 14 28 14 L56 14" fill="none" stroke="#00F0FF" stroke-width="3" filter="url(#hero-glow)" />
+    <path d="M1144 14 L1172 14 Q1186 14 1186 28 L1186 52" fill="none" stroke="#00F0FF" stroke-width="3" filter="url(#hero-glow)" />
+    <path d="M14 308 L14 332 Q14 346 28 346 L56 346" fill="none" stroke="#00FF88" stroke-width="3" filter="url(#hero-glow)" />
+    <path d="M1144 346 L1172 346 Q1186 346 1186 332 L1186 308" fill="none" stroke="#00FF88" stroke-width="3" filter="url(#hero-glow)" />
+
+    <!-- Top status strip -->
+    <circle cx="48" cy="40" r="4.5" fill="#00FF88" class="led" filter="url(#hero-glow)" />
+    <text x="62" y="44" fill="#00FF88" font-size="12" font-weight="700" class="mono" letter-spacing="1.5">SYSTEM ARMED &amp; READY</text>
+    <text x="295" y="44" fill="#64748B" font-size="12" class="mono">|</text>
+    <text x="315" y="44" fill="#94A3B8" font-size="12" class="mono">root@rescue-arm64:~# ./diagnose --mode=full</text>
+    <rect x="646" y="33" width="8" height="13" fill="#00F0FF" class="cursor" />
+
+    <rect x="926" y="27" width="234" height="24" rx="5" fill="#FF3B5C" fill-opacity="0.16" stroke="#FF3B5C" stroke-opacity="0.7" />
+    <text x="1043" y="43" fill="#FBBF24" font-size="11.5" font-weight="700" text-anchor="middle" class="mono" letter-spacing="0.8">★ Kelompok1-IK25A-001 ★</text>
+    <line x1="34" y1="62" x2="1166" y2="62" stroke="#00F0FF" stroke-opacity="0.18" stroke-width="1" />
+
+    <!-- Left: Animated Diagnostic Radar & Rescue Shield -->
+    <g transform="translate(185, 182)">
+      <!-- Expanding sonar pings -->
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#00FF88" stroke-width="1.5" opacity="0.7">
+        <animate attributeName="r" from="32" to="104" dur="2.8s" repeatCount="indefinite" />
+        <animate attributeName="opacity" from="0.7" to="0" dur="2.8s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#00F0FF" stroke-width="1.2" opacity="0.6">
+        <animate attributeName="r" from="32" to="104" dur="2.8s" begin="1.4s" repeatCount="indefinite" />
+        <animate attributeName="opacity" from="0.6" to="0" dur="2.8s" begin="1.4s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Concentric tactical radar rings -->
+      <circle cx="0" cy="0" r="98" fill="#061222" fill-opacity="0.82" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="1.5" />
+      <circle cx="0" cy="0" r="70" fill="none" stroke="#00F0FF" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="4 4" />
+      <circle cx="0" cy="0" r="44" fill="none" stroke="#00FF88" stroke-opacity="0.24" stroke-width="1" />
+      <line x1="-98" y1="0" x2="98" y2="0" stroke="#00F0FF" stroke-opacity="0.18" stroke-width="1" />
+      <line x1="0" y1="-98" x2="0" y2="98" stroke="#00F0FF" stroke-opacity="0.18" stroke-width="1" />
+
+      <!-- Rotating radar sweep cone -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3.6s" repeatCount="indefinite" />
+        <path d="M 0 0 L 0 -96 A 96 96 0 0 1 68 -68 Z" fill="url(#hero-sweep)" />
+        <line x1="0" y1="0" x2="0" y2="-96" stroke="#00F0FF" stroke-width="2" filter="url(#hero-glow)" />
+      </g>
+
+      <!-- Radar target blips -->
+      <circle cx="48" cy="-34" r="3.5" fill="#00FF88" class="blip1" filter="url(#hero-glow)" />
+      <circle cx="-55" cy="24" r="3" fill="#FBBF24" class="blip2" filter="url(#hero-glow)" />
+      <circle cx="28" cy="56" r="3" fill="#00F0FF" class="blip3" filter="url(#hero-glow)" />
+
+      <!-- Center Rescue Shield + Medical/Recovery Cross -->
+      <path d="M 0 -29 L 23 -19 L 23 2 C 23 17 12 27 0 33 C -12 27 -23 17 -23 2 L -23 -19 Z"
+            fill="#0A1A2F" stroke="#00F0FF" stroke-width="2.2" filter="url(#hero-glow)" />
+      <rect x="-4.5" y="-11" width="9" height="22" rx="1.8" fill="#00FF88" />
+      <rect x="-11" y="-4.5" width="22" height="9" rx="1.8" fill="#00FF88" />
+    </g>
+
+    <!-- Right: Title, Subtitle, Tactical Spec Pills -->
+    <g transform="translate(335, 0)">
+      <text x="0" y="102" fill="#00F0FF" font-size="13" font-weight="700" class="mono" letter-spacing="3.5">
+        // TUGAS PROYEK SISTEM OPERASI • KELOMPOK 1
+      </text>
+      <text x="0" y="168" fill="url(#hero-title-grad)" font-size="68" font-weight="900" class="sans title-pulse" letter-spacing="2" filter="url(#hero-glow)">
+        RescueOS
+      </text>
+      <text x="380" y="156" fill="#00FF88" font-size="22" font-weight="800" class="mono" letter-spacing="1.8">
+        CLAWIX
+      </text>
+      <text x="380" y="176" fill="#FBBF24" font-size="12" font-weight="700" class="mono" letter-spacing="1.2">
+        v22.04.5 • ARM64
+      </text>
+      <text x="2" y="203" fill="#CBD5E1" font-size="15.5" font-weight="600" class="mono" letter-spacing="0.8">
+        SYSTEM RECOVERY  •  DIGITAL FORENSICS  •  KERNEL DIAGNOSTICS
+      </text>
+
+      <!-- Animated spec badges row -->
+      <g transform="translate(0, 224)">
+        <rect x="0" y="0" width="192" height="32" rx="6" fill="#0B192C" stroke="#00F0FF" stroke-opacity="0.55" />
+        <text x="96" y="20" fill="#E0F2FE" font-size="11.5" font-weight="700" text-anchor="middle" class="mono">TAHAP 1: UBUNTU 22.04.5</text>
+
+        <rect x="206" y="0" width="198" height="32" rx="6" fill="#0B192C" stroke="#00FF88" stroke-opacity="0.55" />
+        <text x="305" y="20" fill="#DCFCE7" font-size="11.5" font-weight="700" text-anchor="middle" class="mono">TAHAP 2: BUILDROOT ARM64</text>
+
+        <rect x="418" y="0" width="204" height="32" rx="6" fill="#0B192C" stroke="#FBBF24" stroke-opacity="0.55" />
+        <text x="520" y="20" fill="#FEF3C7" font-size="11.5" font-weight="700" text-anchor="middle" class="mono">KERNEL: 6.1.44 + B1 MOD</text>
+
+        <rect x="636" y="0" width="180" height="32" rx="6" fill="#0B192C" stroke="#38BDF8" stroke-opacity="0.55" />
+        <text x="726" y="20" fill="#BAE6FD" font-size="11.5" font-weight="700" text-anchor="middle" class="mono">AUDIT: 17/17 OK</text>
+      </g>
+
+      <!-- Telemetry mini metrics bar -->
+      <text x="2" y="280" fill="#64748B" font-size="11.5" class="mono">
+        HOST: <tspan fill="#00F0FF">rescue-arm64</tspan>   •   INIT: <tspan fill="#00FF88">BusyBox</tspan>   •   PROC: <tspan fill="#FBBF24">/proc/topmem_rescue</tspan>   •   TOOLS: <tspan fill="#E2E8F0">22 GUI/CLI + 4 Buildroot</tspan>
+      </text>
+    </g>
+
+    <!-- Bottom continuous ECG Kernel Heartbeat Waveform -->
+    <path d="M 32 316 L 190 316 L 208 316 L 220 302 L 234 328 L 248 286 L 264 334 L 278 308 L 292 316 L 540 316 L 558 316 L 570 304 L 584 328 L 598 286 L 614 334 L 628 308 L 642 316 L 890 316 L 908 316 L 920 304 L 934 328 L 948 286 L 964 334 L 978 308 L 992 316 L 1168 316"
+          fill="none" stroke="#00F0FF" stroke-opacity="0.16" stroke-width="2" stroke-linejoin="round" />
+    <path d="M 32 316 L 190 316 L 208 316 L 220 302 L 234 328 L 248 286 L 264 334 L 278 308 L 292 316 L 540 316 L 558 316 L 570 304 L 584 328 L 598 286 L 614 334 L 628 308 L 642 316 L 890 316 L 908 316 L 920 304 L 934 328 L 948 286 L 964 334 L 978 308 L 992 316 L 1168 316"
+          fill="none" stroke="url(#hero-ecg)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" class="ecg-line" filter="url(#hero-glow)" />
+  </g>
+</svg>
